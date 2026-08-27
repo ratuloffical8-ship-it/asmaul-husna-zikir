@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>জিকির তসবি — ৯৭৯ ও ১৪৩৩</title>
+<meta name="theme-color" content="#0B2B26" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ===== অ্যাম্বিয়েন্ট ব্যাকগ্রাউন্ড ===== -->
+  <div class="bg-base"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-pattern"></div>
+  <div class="bg-particles" id="particles"></div>
+  <svg class="bg-skyline" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,120 L0,70 Q10,68 12,55 Q14,68 24,70 L24,60 Q32,20 40,60 L40,72 Q60,66 62,50 Q64,66 84,72 L84,55 Q92,15 100,55 L100,74 L120,74 Q124,58 128,74 L150,74 Q152,40 160,74 Q168,40 170,74 L190,74 Q194,20 200,15 Q206,20 210,74 L230,74 Q232,40 240,74 Q248,40 250,74 L270,74 L274,58 Q278,74 282,58 L300,74 Q302,15 310,55 L310,72 Q330,66 332,50 Q334,66 354,60 L354,72 Q362,20 370,60 L370,70 Q380,68 382,55 Q384,68 394,70 L400,70 L400,120 Z" fill="url(#skylineGrad)"/>
+    <defs>
+      <linearGradient id="skylineGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#08201C"/>
+        <stop offset="100%" stop-color="#04120F"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ===== হেডার: শাহাদাহ ===== -->
+  <header class="shahada">
+    <p class="shahada-ar">لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ</p>
+    <p class="shahada-bn">লা ইলাহা ইল্লাল্লাহু মুহাম্মাদুর রাসূলুল্লাহ</p>
+  </header>
+
+  <!-- ===== মোড ট্যাব ===== -->
+  <nav class="mode-tabs" id="modeTabs">
+    <button class="mode-tab" data-mode="mode1">
+      <span class="mode-tab-title">৯৭৯ জিকির</span>
+      <span class="mode-tab-sub" id="mode1Sub">৫ ধাপ</span>
+    </button>
+    <button class="mode-tab" data-mode="mode2">
+      <span class="mode-tab-title">১৪৩৩ জিকির</span>
+      <span class="mode-tab-sub" id="mode2Sub">৬০ ধাপ</span>
+    </button>
+  </nav>
+
+  <!-- ===== মূল কাউন্টার স্ক্রিন ===== -->
+  <main class="counter-screen">
+
+    <div class="step-label" id="stepLabel">ধাপ ১ / ৫</div>
+
+    <div class="zikir-card" id="zikirCard">
+      <span class="zikir-kind-badge" id="zikirKindBadge"></span>
+      <p class="zikir-arabic" id="zikirArabic">—</p>
+      <p class="zikir-bengali" id="zikirBengali">—</p>
+      <p class="zikir-meaning" id="zikirMeaning">—</p>
+      <p class="zikir-reference" id="zikirReference"></p>
+    </div>
+
+    <div class="tasbih-wrap">
+      <svg class="beads-ring" id="beadsRing" viewBox="0 0 320 320" aria-hidden="true"></svg>
+      <button class="tap-button" id="tapButton" aria-label="জিকির গণনা করুন">
+        <span class="tap-count" id="tapCount">০</span>
+        <span class="tap-target">/ ৯৯</span>
+      </button>
+    </div>
+
+    <div class="progress-tiers">
+      <div class="tier">
+        <div class="tier-top">
+          <span class="tier-label">এই ধাপ</span>
+          <span class="tier-count" id="stepCountText">০ / ০</span>
+        </div>
+        <div class="tier-bar"><div class="tier-fill" id="stepFill"></div></div>
+      </div>
+      <div class="tier">
+        <div class="tier-top">
+          <span class="tier-label">সর্বমোট</span>
+          <span class="tier-count" id="totalCountText">০ / ০</span>
+        </div>
+        <div class="tier-bar"><div class="tier-fill tier-fill-total" id="totalFill"></div></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== একশন বার ===== -->
+  <footer class="action-bar">
+    <button class="icon-btn" id="resetBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      <span>রিসেট</span>
+    </button>
+    <button class="icon-btn icon-btn-prev" id="prevBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg>
+      <span>আগের ধাপ</span>
+    </button>
+    <button class="icon-btn icon-btn-next" id="nextBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg>
+      <span>পরের ধাপ</span>
+    </button>
+    <button class="icon-btn" id="settingsBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span>সেটিংস</span>
+    </button>
+  </footer>
+
+  <!-- ===== সেটিংস প্যানেল ===== -->
+  <div class="overlay" id="settingsOverlay">
+    <div class="panel settings-panel">
+      <div class="panel-header">
+        <h2>সেটিংস</h2>
+        <button class="panel-close" id="closeSettings">×</button>
+      </div>
+      <div class="panel-body" id="settingsBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== নিশ্চিতকরণ মোডাল ===== -->
+  <div class="overlay" id="confirmOverlay">
+    <div class="confirm-box">
+      <p id="confirmText"></p>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" id="confirmCancel">না</button>
+        <button class="btn btn-solid" id="confirmOk">হ্যাঁ, নিশ্চিত</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== সম্পূর্ণ হওয়ার সেলিব্রেশন ===== -->
+  <div class="overlay" id="completeOverlay">
+    <div class="complete-box">
+      <p class="complete-icon">✦</p>
+      <p class="complete-title" id="completeTitle">সম্পূর্ণ হয়েছে</p>
+      <p class="complete-sub" id="completeSub"></p>
+      <button class="btn btn-solid" id="completeClose">আলহামদুলিল্লাহ</button>
+    </div>
+  </div>
+
+  <!-- ===== টোস্ট নোটিফিকেশন ===== -->
+  <div class="toast" id="toast"></div>
+
+</div>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+                                </html>
