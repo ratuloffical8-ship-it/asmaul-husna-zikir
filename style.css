@@ -1,24 +1,26 @@
 /* ==========================================================
-   জিকির তসবি — স্টাইল
+   জিকির তসবি — স্টাইল (নতুন সিস্টেম)
    প্যালেট: গভীর emerald/teal + সোনালী নূর — জান্নাতি অনুভূতি
    ========================================================== */
 
 :root {
-  --bg-deep: #04120F;
-  --bg-mid: #0B2B26;
-  --bg-soft: #123832;
+  --bg-deep: #030F0C;
+  --bg-mid: #0A2721;
+  --bg-soft: #103832;
   --gold: #D4AF6A;
   --gold-bright: #F3CE8E;
   --gold-dim: rgba(212, 175, 106, 0.35);
-  --text-light: #F5F1E6;
+  --gold-glow: rgba(243, 206, 142, 0.5);
+  --emerald: #4FAE8B;
+  --emerald-bright: #7FD6B5;
+  --text-light: #F6F2E7;
   --text-muted: #A9C4BB;
-  --text-faint: #6E8C84;
-  --card-bg: rgba(255, 255, 255, 0.045);
-  --card-border: rgba(212, 175, 106, 0.22);
-  --success: #4FAE8B;
+  --text-faint: #64827A;
+  --card-bg: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+  --card-border: rgba(212, 175, 106, 0.24);
   --danger: #D97757;
-  --shadow-gold: 0 0 40px rgba(212, 175, 106, 0.15);
-  --radius-lg: 28px;
+  --shadow-gold: 0 0 44px rgba(212, 175, 106, 0.14);
+  --radius-lg: 26px;
   --radius-md: 18px;
   --radius-sm: 12px;
   --safe-top: env(safe-area-inset-top, 0px);
@@ -26,12 +28,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
-html, body {
-  height: 100%;
-  background: var(--bg-deep);
-}
-
+html, body { height: 100%; background: var(--bg-deep); }
 body {
   font-family: 'Hind Siliguri', sans-serif;
   color: var(--text-light);
@@ -45,564 +42,345 @@ body {
   min-height: var(--tg-viewport-height, 100vh);
   max-width: 480px;
   margin: 0 auto;
-  padding: calc(18px + var(--safe-top)) 18px calc(18px + var(--safe-bottom));
+  padding: calc(16px + var(--safe-top)) 18px calc(16px + var(--safe-bottom));
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
-/* ========================= ব্যাকগ্রাউন্ড লেয়ার ========================= */
+/* ========================= ব্যাকগ্রাউন্ড ========================= */
 
 .bg-base {
   position: fixed; inset: 0; z-index: -6;
   background: radial-gradient(ellipse 120% 80% at 50% -10%, var(--bg-soft) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
 }
-
 .bg-glow {
-  position: fixed; z-index: -5;
-  border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.35;
-  pointer-events: none;
+  position: fixed; z-index: -5; border-radius: 50%;
+  filter: blur(64px); opacity: 0.32; pointer-events: none;
   animation: glowPulse 9s ease-in-out infinite;
 }
-.bg-glow-1 {
-  width: 320px; height: 320px;
-  top: -80px; left: -60px;
-  background: radial-gradient(circle, var(--gold-dim), transparent 70%);
-}
-.bg-glow-2 {
-  width: 380px; height: 380px;
-  bottom: -120px; right: -80px;
-  background: radial-gradient(circle, rgba(79, 174, 139, 0.35), transparent 70%);
-  animation-delay: 3.5s;
-}
-@keyframes glowPulse {
-  0%, 100% { opacity: 0.25; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(1.12); }
-}
+.bg-glow-1 { width: 320px; height: 320px; top: -80px; left: -60px; background: radial-gradient(circle, var(--gold-dim), transparent 70%); }
+.bg-glow-2 { width: 380px; height: 380px; bottom: -120px; right: -80px; background: radial-gradient(circle, rgba(79,174,139,0.35), transparent 70%); animation-delay: 3.5s; }
+@keyframes glowPulse { 0%,100% { opacity: 0.22; transform: scale(1); } 50% { opacity: 0.42; transform: scale(1.12); } }
 
 .bg-pattern {
-  position: fixed; inset: 0; z-index: -4;
-  opacity: 0.07;
-  background-image:
-    repeating-conic-gradient(from 45deg at 50% 50%, var(--gold) 0deg 15deg, transparent 15deg 90deg);
+  position: fixed; inset: 0; z-index: -4; opacity: 0.06;
+  background-image: repeating-conic-gradient(from 45deg at 50% 50%, var(--gold) 0deg 15deg, transparent 15deg 90deg);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 0%, transparent 75%);
 }
-
-.bg-skyline {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: -3;
-  width: 100%; height: 90px;
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.bg-particles {
-  position: fixed; inset: 0; z-index: -2;
-  pointer-events: none;
-  overflow: hidden;
-}
+.bg-skyline { position: fixed; left: 0; right: 0; bottom: 0; z-index: -3; width: 100%; height: 90px; opacity: 0.5; pointer-events: none; }
+.bg-particles { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
 .particle {
-  position: absolute;
-  bottom: -10px;
-  width: 3px; height: 3px;
-  border-radius: 50%;
-  background: var(--gold-bright);
-  box-shadow: 0 0 6px 1px var(--gold-bright);
-  opacity: 0;
-  animation: floatUp linear infinite;
+  position: absolute; bottom: -10px; width: 3px; height: 3px; border-radius: 50%;
+  background: var(--gold-bright); box-shadow: 0 0 6px 1px var(--gold-bright);
+  opacity: 0; animation: floatUp linear infinite;
 }
 @keyframes floatUp {
   0% { opacity: 0; transform: translateY(0) translateX(0); }
-  10% { opacity: 0.7; }
-  90% { opacity: 0.5; }
+  10% { opacity: 0.7; } 90% { opacity: 0.45; }
   100% { opacity: 0; transform: translateY(-100vh) translateX(var(--drift, 20px)); }
 }
+@media (prefers-reduced-motion: reduce) { .bg-glow, .particle { animation: none !important; } }
 
-@media (prefers-reduced-motion: reduce) {
-  .bg-glow, .particle { animation: none !important; }
-}
+/* ========================= শাহাদাহ ========================= */
 
-/* ========================= শাহাদাহ হেডার ========================= */
-
-.shahada {
-  text-align: center;
-  margin-bottom: 16px;
-}
+.shahada { text-align: center; margin-bottom: 12px; }
 .shahada-ar {
-  font-family: 'Amiri', serif;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--gold-bright);
-  text-shadow: 0 0 18px rgba(243, 206, 142, 0.45);
-  letter-spacing: 0.5px;
-  line-height: 1.5;
+  font-family: 'Amiri', serif; font-size: 21px; font-weight: 700;
+  color: var(--gold-bright); text-shadow: 0 0 18px var(--gold-glow);
+  letter-spacing: 0.4px; line-height: 1.5;
 }
-.shahada-bn {
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--text-muted);
-  letter-spacing: 0.3px;
-}
+.shahada-bn { margin-top: 3px; font-size: 11.5px; color: var(--text-muted); letter-spacing: 0.3px; }
 
-/* ========================= মোড ট্যাব ========================= */
+/* ========================= টপ ট্যাব ========================= */
 
-.mode-tabs {
-  display: flex;
-  gap: 8px;
+.top-tabs {
+  display: flex; gap: 8px;
   background: rgba(255,255,255,0.03);
   border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
-  padding: 5px;
-  margin-bottom: 16px;
+  padding: 5px; margin-bottom: 14px;
 }
-.mode-tab {
-  flex: 1;
-  background: transparent;
-  border: none;
+.top-tab {
+  flex: 1; background: transparent; border: none;
   border-radius: calc(var(--radius-md) - 5px);
-  padding: 10px 6px;
-  color: var(--text-muted);
-  font-family: inherit;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  transition: background 0.25s, color 0.25s;
+  padding: 10px 6px; color: var(--text-muted);
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: background 0.25s, color 0.25s;
 }
-.mode-tab-title { font-size: 14px; font-weight: 600; }
-.mode-tab-sub { font-size: 11px; opacity: 0.75; }
-.mode-tab.active {
+.top-tab.active {
   background: linear-gradient(135deg, var(--gold-dim), rgba(212,175,106,0.08));
   color: var(--gold-bright);
   box-shadow: inset 0 0 0 1px var(--gold-dim);
 }
 
-/* ========================= কাউন্টার স্ক্রিন ========================= */
+/* ========================= ট্যাব প্যানেল ========================= */
 
-.counter-screen {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 0;
+.tab-panel { display: none; flex: 1; flex-direction: column; min-height: 0; }
+.tab-panel.active { display: flex; }
+
+/* ========================= দিন-ট্র্যাকার ========================= */
+
+.day-tracker { text-align: center; margin-bottom: 10px; }
+.day-tracker-label {
+  font-size: 13px; color: var(--gold-bright); font-weight: 600;
+  letter-spacing: 0.4px; margin-bottom: 8px;
+}
+.day-dots { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.day-dot {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--card-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: var(--text-faint);
+  transition: all 0.25s ease;
+}
+.day-dot.completed {
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: #1B2E28; border-color: transparent;
+  box-shadow: 0 0 8px rgba(243,206,142,0.5);
+}
+.day-dot.current {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  box-shadow: 0 0 0 3px rgba(243,206,142,0.15);
 }
 
-.step-label {
-  font-size: 13px;
-  color: var(--text-faint);
-  letter-spacing: 0.5px;
-  margin-bottom: 10px;
+/* ========================= ব্যাজ ========================= */
+
+.badge-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
+.mini-badge {
+  font-size: 11px; color: var(--text-muted);
+  border: 1px solid var(--card-border);
+  border-radius: 20px; padding: 3px 11px;
+  letter-spacing: 0.3px;
 }
+.mini-badge-gold { color: var(--gold-bright); border-color: var(--gold-dim); }
+
+/* ========================= জিকির কার্ড ========================= */
 
 .zikir-card {
-  position: relative;
-  width: 100%;
+  position: relative; width: 100%;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
+  border-top: 2px solid var(--gold-dim);
   border-radius: var(--radius-lg);
-  padding: 20px 18px 16px;
-  text-align: center;
+  padding: 18px 18px 14px; text-align: center;
   backdrop-filter: blur(6px);
   box-shadow: var(--shadow-gold);
-  min-height: 118px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  transition: opacity 0.2s ease;
+  min-height: 104px;
+  display: flex; flex-direction: column; justify-content: center;
 }
 .zikir-kind-badge {
-  position: absolute;
-  top: 10px; right: 14px;
-  font-size: 10px;
-  color: var(--gold);
-  border: 1px solid var(--gold-dim);
-  border-radius: 20px;
-  padding: 2px 9px;
-  letter-spacing: 0.4px;
+  position: absolute; top: 10px; right: 14px;
+  font-size: 10px; color: var(--gold);
+  border: 1px solid var(--gold-dim); border-radius: 20px;
+  padding: 2px 9px; letter-spacing: 0.4px;
 }
 .zikir-arabic {
-  font-family: 'Amiri', serif;
-  font-size: 30px;
-  font-weight: 700;
-  color: var(--gold-bright);
-  line-height: 1.6;
-  word-break: keep-all;
+  font-family: 'Amiri', serif; font-size: 28px; font-weight: 700;
+  color: var(--gold-bright); line-height: 1.6;
 }
-.zikir-bengali {
-  margin-top: 6px;
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--text-light);
-}
-.zikir-meaning {
-  margin-top: 4px;
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-.zikir-reference {
-  margin-top: 6px;
-  font-size: 11px;
-  color: var(--text-faint);
-}
+.zikir-bengali { margin-top: 5px; font-size: 16px; font-weight: 600; color: var(--text-light); }
+.zikir-meaning { margin-top: 4px; font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+.zikir-reference { margin-top: 5px; font-size: 11px; color: var(--text-faint); }
 
-/* ========================= তসবি রিং + বাটন ========================= */
+/* ========================= প্রোগ্রেস রিং + বাটন ========================= */
 
-.tasbih-wrap {
+.ring-wrap {
   position: relative;
-  width: min(78vw, 260px);
+  width: min(64vw, 220px);
   aspect-ratio: 1;
-  margin: 22px 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  margin: 18px auto;
+  display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
 }
-.beads-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+.progress-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-track {
+  fill: none; stroke: rgba(255,255,255,0.07); stroke-width: 10;
 }
-.bead {
-  fill: rgba(169, 196, 187, 0.18);
-  stroke: rgba(212,175,106,0.1);
-  stroke-width: 0.5;
-  transition: fill 0.25s ease, filter 0.25s ease;
-}
-.bead.lit {
-  fill: var(--gold-bright);
-  filter: drop-shadow(0 0 3px var(--gold-bright));
+.ring-fill {
+  fill: none; stroke: url(#none); stroke: var(--gold-bright);
+  stroke-width: 10; stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(243,206,142,0.55));
+  transition: stroke-dashoffset 0.35s ease;
 }
 
 .tap-button {
-  position: relative;
-  width: 72%;
-  height: 72%;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
-  background: radial-gradient(circle at 35% 30%, #1B4A41, #0A2620 70%);
-  box-shadow:
-    0 0 0 1px var(--card-border),
-    0 12px 30px rgba(0,0,0,0.45),
-    inset 0 0 30px rgba(212,175,106,0.06);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold-bright);
-  transition: transform 0.08s ease;
+  position: relative; width: 74%; height: 74%; border-radius: 50%;
+  border: none; cursor: pointer;
+  background: radial-gradient(circle at 35% 28%, #17453C, #071D18 72%);
+  box-shadow: 0 0 0 1px var(--card-border), 0 14px 32px rgba(0,0,0,0.5), inset 0 0 30px rgba(212,175,106,0.07);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--gold-bright); transition: transform 0.08s ease;
 }
 .tap-button:active { transform: scale(0.94); }
-.tap-count {
-  font-size: 46px;
-  font-weight: 700;
-  line-height: 1;
-}
-.tap-target {
-  margin-top: 4px;
-  font-size: 13px;
-  color: var(--text-muted);
-}
+.tap-count { font-size: 40px; font-weight: 700; line-height: 1; }
+.tap-target { margin-top: 4px; font-size: 12.5px; color: var(--text-muted); }
 
-/* ট্যাপে হালকা রিপল */
 .tap-button::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
   box-shadow: 0 0 0 0 rgba(243,206,142,0.5);
-  animation: none;
 }
-.tap-button.ripple::after {
-  animation: ripple 0.5s ease-out;
-}
+.tap-button.ripple::after { animation: ripple 0.5s ease-out; }
 @keyframes ripple {
   0% { box-shadow: 0 0 0 0 rgba(243,206,142,0.45); }
   100% { box-shadow: 0 0 0 22px rgba(243,206,142,0); }
 }
 
-/* ========================= প্রোগ্রেস ========================= */
+/* ========================= প্রোগ্রেস বার ========================= */
 
-.progress-tiers {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 6px;
+.progress-tiers { width: 100%; display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
+.tier-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.tier-bar { width: 100%; height: 7px; border-radius: 20px; background: rgba(255,255,255,0.06); overflow: hidden; }
+.tier-fill { height: 100%; width: 0%; border-radius: 20px; background: linear-gradient(90deg, var(--gold), var(--gold-bright)); transition: width 0.35s ease; }
+.tier-fill-total { background: linear-gradient(90deg, var(--emerald), var(--emerald-bright)); }
+
+/* ========================= নাম-পিল লিস্ট ========================= */
+
+.name-pills {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  justify-content: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.06);
 }
-.tier-top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 4px;
+.name-pill {
+  font-size: 11px; padding: 5px 10px; border-radius: 20px;
+  border: 1px solid var(--card-border);
+  background: rgba(255,255,255,0.03);
+  color: var(--text-faint);
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
-.tier-bar {
-  width: 100%;
-  height: 7px;
-  border-radius: 20px;
-  background: rgba(255,255,255,0.06);
-  overflow: hidden;
+.name-pill.active { border-color: var(--gold-bright); color: var(--gold-bright); background: rgba(212,175,106,0.1); }
+.name-pill.done { background: linear-gradient(135deg, var(--emerald), var(--emerald-bright)); color: #0A2620; border-color: transparent; }
+
+/* ========================= এক্সট্রা ট্যাব ========================= */
+
+.extra-empty {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: var(--text-muted); font-size: 13.5px; line-height: 1.8;
+  gap: 4px; padding: 30px 10px;
 }
-.tier-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 20px;
-  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
-  transition: width 0.35s ease;
-}
-.tier-fill-total {
-  background: linear-gradient(90deg, var(--success), #7fd6b5);
-}
+.extra-active { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 
 /* ========================= একশন বার ========================= */
 
-.action-bar {
-  display: flex;
-  gap: 8px;
-  margin-top: 16px;
-}
+.action-bar { display: flex; gap: 8px; margin-top: 14px; }
 .icon-btn {
-  flex: 1;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-sm);
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 11px;
-  padding: 10px 4px 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  transition: color 0.2s, border-color 0.2s;
+  flex: 1; background: rgba(255,255,255,0.03);
+  border: 1px solid var(--card-border); border-radius: var(--radius-sm);
+  color: var(--text-muted); font-family: inherit; font-size: 10.5px;
+  padding: 10px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  cursor: pointer; transition: color 0.2s, border-color 0.2s;
 }
-.icon-btn svg { width: 19px; height: 19px; }
+.icon-btn svg { width: 18px; height: 18px; }
 .icon-btn:active { transform: scale(0.95); }
 .icon-btn:hover { color: var(--gold-bright); border-color: var(--gold-dim); }
+.icon-btn:disabled { opacity: 0.35; pointer-events: none; }
 
-/* ========================= ওভারলে ও প্যানেল ========================= */
+/* ========================= ওভারলে ========================= */
 
 .overlay {
-  position: fixed; inset: 0;
-  background: rgba(2, 10, 8, 0.72);
+  position: fixed; inset: 0; background: rgba(2,10,8,0.74);
   backdrop-filter: blur(3px);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-  z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 50;
 }
-.overlay.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-#confirmOverlay, #completeOverlay {
-  align-items: center;
-}
+.overlay.open { opacity: 1; pointer-events: auto; }
+#settingsOverlay { align-items: flex-end; }
 
 .panel {
-  width: 100%;
-  max-width: 480px;
-  max-height: 82vh;
+  width: 100%; max-width: 480px; max-height: 82vh;
   background: linear-gradient(180deg, var(--bg-soft), var(--bg-mid));
-  border: 1px solid var(--card-border);
-  border-bottom: none;
+  border: 1px solid var(--card-border); border-bottom: none;
   border-radius: 24px 24px 0 0;
   padding: 18px 18px calc(18px + var(--safe-bottom));
   overflow-y: auto;
-  transform: translateY(30px);
-  transition: transform 0.3s ease;
+  transform: translateY(30px); transition: transform 0.3s ease;
 }
 .overlay.open .panel { transform: translateY(0); }
 
-.panel-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-}
-.panel-header h2 {
-  font-size: 18px;
-  color: var(--gold-bright);
-}
-.panel-close {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  font-size: 26px;
-  line-height: 1;
-  cursor: pointer;
-}
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.panel-header h2 { font-size: 18px; color: var(--gold-bright); }
+.panel-close { background: none; border: none; color: var(--text-muted); font-size: 26px; line-height: 1; cursor: pointer; }
 
 .confirm-box, .complete-box {
-  width: 88%;
-  max-width: 340px;
+  width: 88%; max-width: 340px;
   background: linear-gradient(160deg, var(--bg-soft), var(--bg-mid));
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-lg);
-  padding: 26px 22px;
-  text-align: center;
-  transform: scale(0.92);
-  transition: transform 0.25s ease;
+  border: 1px solid var(--card-border); border-radius: var(--radius-lg);
+  padding: 26px 22px; text-align: center;
+  transform: scale(0.92); transition: transform 0.25s ease;
 }
-.overlay.open .confirm-box,
-.overlay.open .complete-box { transform: scale(1); }
-
+.overlay.open .confirm-box, .overlay.open .complete-box { transform: scale(1); }
 .confirm-box p { font-size: 15px; color: var(--text-light); line-height: 1.6; margin-bottom: 20px; }
-.confirm-actions { display: flex; gap: 10px; }
+.confirm-actions { display: flex; flex-direction: column; gap: 8px; }
 
 .btn {
-  flex: 1;
-  border: none;
-  border-radius: var(--radius-sm);
-  padding: 12px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
+  border: none; border-radius: var(--radius-sm); padding: 12px;
+  font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%;
 }
-.btn-ghost {
-  background: rgba(255,255,255,0.05);
-  color: var(--text-muted);
-  border: 1px solid var(--card-border);
-}
-.btn-solid {
-  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-  color: #1B2E28;
-}
+.btn-ghost { background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--card-border); }
+.btn-solid { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: #1B2E28; }
 
-.complete-icon {
-  font-size: 34px;
-  color: var(--gold-bright);
-  margin-bottom: 10px;
-  text-shadow: 0 0 20px rgba(243,206,142,0.6);
-}
-.complete-title { font-size: 18px; font-weight: 700; color: var(--text-light); margin-bottom: 6px; }
-.complete-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+.complete-icon { font-size: 30px; color: var(--gold-bright); margin-bottom: 10px; text-shadow: 0 0 20px var(--gold-glow); }
+.complete-title { font-size: 17px; font-weight: 700; color: var(--text-light); margin-bottom: 6px; line-height: 1.5; }
+.complete-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6; }
 
 /* ========================= সেটিংস কন্টেন্ট ========================= */
 
 .settings-section { margin-bottom: 20px; }
-.settings-section h3 {
-  font-size: 13px;
-  color: var(--gold);
-  margin-bottom: 8px;
-  letter-spacing: 0.3px;
-}
-.settings-mode-select {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.settings-mode-select button {
-  flex: 1;
-  padding: 8px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--card-border);
-  background: rgba(255,255,255,0.03);
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 12px;
-  cursor: pointer;
-}
-.settings-mode-select button.active {
-  background: var(--gold-dim);
-  color: var(--gold-bright);
-}
+.settings-section h3 { font-size: 13px; color: var(--gold); margin-bottom: 8px; letter-spacing: 0.3px; }
 
-.step-edit-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-height: 240px;
-  overflow-y: auto;
-  margin-bottom: 14px;
-  padding-right: 2px;
-}
+.step-edit-list { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; margin-bottom: 14px; padding-right: 2px; }
 .step-edit-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-sm);
-  padding: 8px 10px;
-  font-size: 13px;
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.03); border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm); padding: 8px 10px; font-size: 13px;
 }
 .step-edit-row .se-num { color: var(--gold); font-weight: 600; width: 22px; }
 .step-edit-row .se-text { flex: 1; color: var(--text-light); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.step-edit-row button {
-  background: none;
-  border: none;
-  color: var(--danger);
-  font-size: 16px;
-  cursor: pointer;
-  padding: 2px 6px;
-}
+.step-edit-row .se-target { color: var(--text-faint); font-size: 11px; }
+.step-edit-row button { background: none; border: none; color: var(--danger); font-size: 16px; cursor: pointer; padding: 2px 6px; }
 
-.settings-textarea {
-  width: 100%;
-  min-height: 90px;
-  background: rgba(0,0,0,0.25);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-sm);
-  color: var(--text-light);
-  font-family: inherit;
-  font-size: 13px;
-  padding: 10px;
-  resize: vertical;
-  margin-bottom: 8px;
+.settings-textarea, .settings-input {
+  width: 100%; background: rgba(0,0,0,0.25);
+  border: 1px solid var(--card-border); border-radius: var(--radius-sm);
+  color: var(--text-light); font-family: inherit; font-size: 13px;
+  padding: 10px; resize: vertical; margin-bottom: 8px;
 }
-.settings-hint {
-  font-size: 11px;
-  color: var(--text-faint);
-  margin-bottom: 10px;
-  line-height: 1.5;
-}
+.settings-textarea { min-height: 90px; }
+.settings-hint { font-size: 11px; color: var(--text-faint); margin-bottom: 10px; line-height: 1.5; }
 .settings-actions { display: flex; gap: 8px; }
 .settings-actions .btn { padding: 10px; font-size: 13px; }
+
+.history-list { display: flex; flex-direction: column; gap: 6px; max-height: 160px; overflow-y: auto; }
+.history-row {
+  display: flex; justify-content: space-between; font-size: 12.5px;
+  color: var(--text-muted); background: rgba(255,255,255,0.03);
+  border: 1px solid var(--card-border); border-radius: var(--radius-sm); padding: 7px 10px;
+}
+.history-row span:first-child { color: var(--gold-bright); font-weight: 600; }
 
 /* ========================= টোস্ট ========================= */
 
 .toast {
-  position: fixed;
-  bottom: 22px;
-  left: 50%;
-  transform: translate(-50%, 20px);
-  background: rgba(20, 40, 36, 0.95);
-  border: 1px solid var(--card-border);
-  color: var(--text-light);
-  font-size: 13px;
-  padding: 10px 18px;
-  border-radius: 30px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  z-index: 100;
-  max-width: 90%;
-  text-align: center;
+  position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px);
+  background: rgba(18,38,34,0.96); border: 1px solid var(--card-border);
+  color: var(--text-light); font-size: 13px; padding: 10px 18px; border-radius: 30px;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 100; max-width: 90%; text-align: center;
 }
-.toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ========================= ছোট স্ক্রিন ফিট ========================= */
 
 @media (max-height: 700px) {
-  .shahada-ar { font-size: 18px; }
-  .tasbih-wrap { margin: 14px 0; }
-  .zikir-card { min-height: 100px; padding: 14px; }
-  .zikir-arabic { font-size: 24px; }
-}
+  .shahada-ar { font-size: 17px; }
+  .ring-wrap { margin: 12px auto; }
+  .zikir-card { min-height: 90px; padding: 14px; }
+  .zikir-arabic { font-size: 23px; }
+  .name-pills { margin-top: 10px; padding-top: 8px; }
+     }
