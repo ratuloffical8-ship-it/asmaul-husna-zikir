@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>জিকির তসবি — ৯৭৯ ও ১৪৩৩</title>
-<meta name="theme-color" content="#0B2B26" />
+<title>১১ দিনের জিকির — তসবি</title>
+<meta name="theme-color" content="#04120F" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,57 +36,100 @@
     <p class="shahada-bn">লা ইলাহা ইল্লাল্লাহু মুহাম্মাদুর রাসূলুল্লাহ</p>
   </header>
 
-  <!-- ===== মোড ট্যাব ===== -->
-  <nav class="mode-tabs" id="modeTabs">
-    <button class="mode-tab" data-mode="mode1">
-      <span class="mode-tab-title">৯৭৯ জিকির</span>
-      <span class="mode-tab-sub" id="mode1Sub">৫ ধাপ</span>
-    </button>
-    <button class="mode-tab" data-mode="mode2">
-      <span class="mode-tab-title">১৪৩৩ জিকির</span>
-      <span class="mode-tab-sub" id="mode2Sub">৬০ ধাপ</span>
-    </button>
+  <!-- ===== টপ ট্যাব ===== -->
+  <nav class="top-tabs" id="topTabs">
+    <button class="top-tab active" data-tab="dhikr">১১ দিনের জিকির</button>
+    <button class="top-tab" data-tab="extra">সূরা ও অন্যান্য</button>
   </nav>
 
-  <!-- ===== মূল কাউন্টার স্ক্রিন ===== -->
-  <main class="counter-screen">
+  <!-- ======================================================
+       ট্যাব ১ — ১১ দিনের জিকির
+       ====================================================== -->
+  <section class="tab-panel active" id="tabDhikr">
 
-    <div class="step-label" id="stepLabel">ধাপ ১ / ৫</div>
+    <div class="day-tracker" id="dayTracker">
+      <div class="day-tracker-label" id="dayTrackerLabel">দিন ১ / ১১</div>
+      <div class="day-dots" id="dayDots"></div>
+    </div>
+
+    <div class="badge-row">
+      <span class="mini-badge" id="curOrderBadge">ক্রম #১১</span>
+      <span class="mini-badge mini-badge-gold" id="curSagirBadge">সাগির ২</span>
+    </div>
 
     <div class="zikir-card" id="zikirCard">
-      <span class="zikir-kind-badge" id="zikirKindBadge"></span>
       <p class="zikir-arabic" id="zikirArabic">—</p>
       <p class="zikir-bengali" id="zikirBengali">—</p>
       <p class="zikir-meaning" id="zikirMeaning">—</p>
-      <p class="zikir-reference" id="zikirReference"></p>
     </div>
 
-    <div class="tasbih-wrap">
-      <svg class="beads-ring" id="beadsRing" viewBox="0 0 320 320" aria-hidden="true"></svg>
+    <div class="ring-wrap">
+      <svg class="progress-ring" viewBox="0 0 240 240" aria-hidden="true">
+        <circle class="ring-track" cx="120" cy="120" r="104"></circle>
+        <circle class="ring-fill" id="ringFill" cx="120" cy="120" r="104"></circle>
+      </svg>
       <button class="tap-button" id="tapButton" aria-label="জিকির গণনা করুন">
         <span class="tap-count" id="tapCount">০</span>
-        <span class="tap-target">/ ৯৯</span>
+        <span class="tap-target" id="tapTargetText">/ ৭৩১</span>
       </button>
     </div>
 
     <div class="progress-tiers">
       <div class="tier">
         <div class="tier-top">
-          <span class="tier-label">এই ধাপ</span>
-          <span class="tier-count" id="stepCountText">০ / ০</span>
+          <span class="tier-label">আজকের সব নাম</span>
+          <span class="tier-count" id="dayCountText">০ / ০</span>
         </div>
-        <div class="tier-bar"><div class="tier-fill" id="stepFill"></div></div>
-      </div>
-      <div class="tier">
-        <div class="tier-top">
-          <span class="tier-label">সর্বমোট</span>
-          <span class="tier-count" id="totalCountText">০ / ০</span>
-        </div>
-        <div class="tier-bar"><div class="tier-fill tier-fill-total" id="totalFill"></div></div>
+        <div class="tier-bar"><div class="tier-fill tier-fill-total" id="dayFill"></div></div>
       </div>
     </div>
 
-  </main>
+    <div class="name-pills" id="namePills"></div>
+  </section>
+
+  <!-- ======================================================
+       ট্যাব ২ — সূরা ও অন্যান্য
+       ====================================================== -->
+  <section class="tab-panel" id="tabExtra">
+    <div class="extra-empty" id="extraEmpty">
+      <p>এখনো কিছু যোগ করা হয়নি।</p>
+      <p>নিচের সেটিংস বাটন থেকে সূরার আয়াত বা অন্য জিকির যোগ করুন।</p>
+    </div>
+
+    <div class="extra-active" id="extraActive" style="display:none;">
+      <div class="badge-row">
+        <span class="mini-badge" id="extraIndexBadge">১ / ১</span>
+      </div>
+      <div class="zikir-card" id="extraCard">
+        <span class="zikir-kind-badge" id="extraKindBadge"></span>
+        <p class="zikir-arabic" id="extraArabic">—</p>
+        <p class="zikir-bengali" id="extraBengali">—</p>
+        <p class="zikir-meaning" id="extraMeaning">—</p>
+        <p class="zikir-reference" id="extraReference"></p>
+      </div>
+
+      <div class="ring-wrap">
+        <svg class="progress-ring" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ring-track" cx="120" cy="120" r="104"></circle>
+          <circle class="ring-fill" id="extraRingFill" cx="120" cy="120" r="104"></circle>
+        </svg>
+        <button class="tap-button" id="extraTapButton" aria-label="গণনা করুন">
+          <span class="tap-count" id="extraTapCount">০</span>
+          <span class="tap-target" id="extraTapTargetText">/ ৯৯</span>
+        </button>
+      </div>
+
+      <div class="progress-tiers">
+        <div class="tier">
+          <div class="tier-top">
+            <span class="tier-label">সর্বমোট</span>
+            <span class="tier-count" id="extraTotalText">০ / ০</span>
+          </div>
+          <div class="tier-bar"><div class="tier-fill tier-fill-total" id="extraTotalFill"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ===== একশন বার ===== -->
   <footer class="action-bar">
@@ -94,13 +137,13 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
       <span>রিসেট</span>
     </button>
-    <button class="icon-btn icon-btn-prev" id="prevBtn">
+    <button class="icon-btn" id="prevBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg>
-      <span>আগের ধাপ</span>
+      <span>আগের</span>
     </button>
-    <button class="icon-btn icon-btn-next" id="nextBtn">
+    <button class="icon-btn" id="nextBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg>
-      <span>পরের ধাপ</span>
+      <span>পরের</span>
     </button>
     <button class="icon-btn" id="settingsBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>
@@ -123,24 +166,32 @@
   <div class="overlay" id="confirmOverlay">
     <div class="confirm-box">
       <p id="confirmText"></p>
-      <div class="confirm-actions">
-        <button class="btn btn-ghost" id="confirmCancel">না</button>
-        <button class="btn btn-solid" id="confirmOk">হ্যাঁ, নিশ্চিত</button>
-      </div>
+      <div class="confirm-actions" id="confirmActions"></div>
     </div>
   </div>
 
-  <!-- ===== সম্পূর্ণ হওয়ার সেলিব্রেশন ===== -->
-  <div class="overlay" id="completeOverlay">
+  <!-- ===== দিন সম্পন্ন সেলিব্রেশন ===== -->
+  <div class="overlay" id="dayCompleteOverlay">
     <div class="complete-box">
       <p class="complete-icon">✦</p>
-      <p class="complete-title" id="completeTitle">সম্পূর্ণ হয়েছে</p>
-      <p class="complete-sub" id="completeSub"></p>
-      <button class="btn btn-solid" id="completeClose">আলহামদুলিল্লাহ</button>
+      <p class="complete-title" id="dayCompleteTitle">আজকের জিকির সম্পন্ন হয়েছে</p>
+      <p class="complete-sub" id="dayCompleteSub"></p>
+      <button class="btn btn-solid" id="dayCompleteNext">পরের দিন শুরু করুন</button>
     </div>
   </div>
 
-  <!-- ===== টোস্ট নোটিফিকেশন ===== -->
+  <!-- ===== ১১ দিন সম্পূর্ণ — চূড়ান্ত সেলিব্রেশন ===== -->
+  <div class="overlay" id="finalCompleteOverlay">
+    <div class="complete-box">
+      <p class="complete-icon">✦ ✦ ✦</p>
+      <p class="complete-title">আলহামদুলিল্লাহ! ১১ দিন সম্পূর্ণ হয়েছে</p>
+      <p class="complete-sub">আল্লাহ তা'আলা আপনার এই আমল কবুল করুন। চাইলে আবার নতুন করে ১১ দিনের চক্র শুরু করতে পারেন।</p>
+      <button class="btn btn-solid" id="finalRestart">নতুন করে শুরু করুন</button>
+      <button class="btn btn-ghost" id="finalClose" style="margin-top:8px;">বন্ধ করুন</button>
+    </div>
+  </div>
+
+  <!-- ===== টোস্ট ===== -->
   <div class="toast" id="toast"></div>
 
 </div>
@@ -149,4 +200,4 @@
 <script src="data.js"></script>
 <script src="script.js"></script>
 </body>
-                                </html>
+          </html>
